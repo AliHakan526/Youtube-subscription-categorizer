@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "subscription-categorization",
+  "version": "0.1.0",
+
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["contentScript.js"],
+      "run_at":"document_start"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+        "resources": ["assets/*"],    
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":"assets/knight.png",
+      "32":"assets/knight.png"
+    }
+  }
+}
